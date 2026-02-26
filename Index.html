@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ti ??</title>
+
+<style>
+body{
+    margin:0;
+    background:linear-gradient(180deg,#ffd6e0,#ffffff);
+    font-family:Segoe UI, sans-serif;
+    overflow:hidden;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* SOBRE */
+.envelope{
+    width:260px;
+    height:180px;
+    background:#ff8fab;
+    position:relative;
+    border-radius:8px;
+}
+
+.flap{
+    position:absolute;
+    width:0;
+    height:0;
+    border-left:130px solid transparent;
+    border-right:130px solid transparent;
+    border-bottom:90px solid #ff4d88;
+    top:-90px;
+    transform-origin:bottom;
+    animation:abrir 2s forwards;
+    animation-delay:1s;
+}
+
+@keyframes abrir{
+    to{transform:rotateX(180deg);}
+}
+
+/* CARTA */
+.card{
+    position:absolute;
+    width:240px;
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    text-align:center;
+    left:10px;
+    top:20px;
+    opacity:0;
+    transform:translateY(40px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    animation:salir 2s forwards;
+    animation-delay:2.5s;
+}
+
+@keyframes salir{
+    to{
+        opacity:1;
+        transform:translateY(-130px);
+    }
+}
+
+h2{color:#ff4d88;margin:5px;}
+p{font-size:18px;color:#333;min-height:60px;}
+
+/* BOTON */
+button{
+    margin-top:15px;
+    padding:10px 18px;
+    border:none;
+    background:#ff4d88;
+    color:white;
+    border-radius:20px;
+    cursor:pointer;
+    display:none;
+}
+
+/* CORAZONES Y PETALOS */
+.floating{
+    position:absolute;
+    animation:subir 6s linear infinite;
+}
+
+@keyframes subir{
+    from{transform:translateY(100vh);opacity:1;}
+    to{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="envelope">
+    <div class="flap"></div>
+
+    <div class="card">
+        <h2>Para: Ana bravucona ??</h2>
+        <h2>De: nene</h2>
+
+        <p id="texto"></p>
+
+        <button id="btn" onclick="alert('?? Sabía que dirías que sí ??')">
+            ?? Abrázame
+        </button>
+    </div>
+</div>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_6c9a4a6b03.mp3?filename=romantic-love-112199.mp3">
+</audio>
+
+<script>
+
+/* TEXTO ESCRIBIENDOSE */
+const mensaje="Cuanto más tiempo estoy contigo, más te quiero ??";
+let i=0;
+
+setTimeout(()=>{
+document.getElementById("music").play();
+
+let escribir=setInterval(()=>{
+    document.getElementById("texto").innerHTML+=mensaje[i];
+    i++;
+    if(i>=mensaje.length){
+        clearInterval(escribir);
+        document.getElementById("btn").style.display="inline-block";
+    }
+},60);
+
+},3000);
+
+
+/* CORAZONES Y PETALOS */
+function crearElemento(){
+    const el=document.createElement("div");
+    el.className="floating";
+    el.innerHTML=Math.random()>0.5?"??":"??";
+    el.style.left=Math.random()*100+"vw";
+    el.style.fontSize=(15+Math.random()*25)+"px";
+    document.body.appendChild(el);
+
+    setTimeout(()=>el.remove(),6000);
+}
+
+setInterval(crearElemento,350);
+
+</script>
+
+</body>
+</html>
